@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mecze TV — CANAL+ / Polsat Sport Premium / TVP</title>
+<style>
+  :root{
+    --bg:#0b0f14;
+    --panel:#12181f;
+    --panel2:#161e26;
+    --text:#eef2f6;
+    --muted:#93a2b3;
+    --line:#233040;
+    --canal-accent:#f2b705;
+    --polsat:#c8102e;
+    --tvp:#0057b8;
+    --tvp-accent:#7fc4ff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(circle at 20% 0%, #16202b 0%, #0b0f14 55%);
+    color:var(--text);
+    padding:28px 16px 60px;
+    min-height:100vh;
+  }
+  .wrap{max-width:900px;margin:0 auto;}
+  header{text-align:center;margin-bottom:20px;}
+  header h1{font-size:26px;margin:0 0 6px;}
+  header p{color:var(--muted);margin:2px 0;font-size:13px;}
+
+  .controls{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+    margin:22px 0;
+  }
+  .quick-btns{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .quick-btns button{
+    background:var(--panel2);
+    color:var(--text);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .quick-btns button.active{
+    background:#eef2f6;
+    color:#0b0f14;
+    font-weight:700;
+    border-color:#eef2f6;
+  }
+  .date-range{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+  }
+  .date-range label{font-size:12.5px;color:var(--muted);}
+  .date-range input[type=date]{
+    background:var(--panel2);
+    border:1px solid var(--line);
+    color:var(--text);
+    padding:8px 10px;
+    border-radius:8px;
+    font-size:13px;
+  }
+  .date-range .field{display:flex;flex-direction:column;gap:4px;}
+
+  .legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 28px;}
+  .legend span{
+    display:inline-flex;align-items:center;gap:6px;font-size:11.5px;
+    padding:6px 12px;border-radius:999px;background:var(--panel2);
+    border:1px solid var(--line);color:var(--muted);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+
+  .day-heading{
+    margin:30px 0 12px;font-size:13px;text-transform:uppercase;
+    letter-spacing:1.5px;color:var(--muted);display:flex;align-items:center;gap:10px;
+  }
+  .day-heading::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;margin-bottom:14px;position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;}
+  .card.canal::before{background:linear-gradient(var(--canal-accent),#8a6a00);}
+  .card.polsat::before{background:linear-gradient(var(--polsat),#7a0a1c);}
+  .card.tvp::before{background:linear-gradient(var(--tvp),#00295c);}
+
+  .row-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;}
+  .teams{font-size:18px;font-weight:700;margin:0 0 4px;}
+  .comp{font-size:12.5px;color:var(--muted);}
+  .time{font-size:20px;font-weight:800;white-space:nowrap;text-align:right;}
+
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .pill{font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);display:inline-flex;align-items:center;gap:5px;}
+  .pill.channel-canal{color:var(--canal-accent);border-color:#4a3b00;}
+  .pill.channel-polsat{color:#ff8a9c;border-color:#5c1523;}
+  .pill.channel-tvp{color:var(--tvp-accent);border-color:#123a63;}
+  .pill.free{color:#6be79a;border-color:#164a2c;}
+
+  .warn{margin-top:10px;font-size:12px;color:#ffb454;background:rgba(255,180,84,.08);border:1px solid rgba(255,180,84,.25);padding:8px 10px;border-radius:8px;}
+  .lineup{margin-top:12px;background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5;}
+  .lineup .none{color:var(--muted);font-style:italic;}
+  .cal-btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:12.5px;text-decoration:none;color:#0b0f14;background:#eef2f6;padding:7px 12px;border-radius:8px;font-weight:600;}
+  .cal-btn:hover{background:#c9d6e3;}
+
+  .empty{text-align:center;color:var(--muted);padding:50px 10px;font-size:14px;}
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>⚽ Mecze TV</h1>
+    <p>CANAL+ · Polsat Sport Premium · TVP — piłka nożna</p>
+    <p id="genLabel">Dane wygenerowane: —</p>
+  </header>
+
+  <div class="controls">
+    <div class="quick-btns">
+      <button data-range="today">Dziś</button>
+      <button data-range="tomorrow">Jutro</button>
+      <button data-range="week" class="active">Ten tydzień</button>
+      <button data-range="nextweek">Następny tydzień</button>
+      <button data-range="all">Wszystko</button>
+    </div>
+    <div class="date-range">
+      <div class="field">
+        <label for="fromDate">Od</label>
+        <input type="date" id="fromDate">
+      </div>
+      <div class="field">
+        <label for="toDate">Do</label>
+        <input type="date" id="toDate">
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button id="applyRange" style="background:#eef2f6;color:#0b0f14;border:none;padding:9px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;">Pokaż zakres</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <div id="results"></div>
+
+  <footer>
+    Ta strona czyta dane z pliku <code>data.json</code> w tym samym repozytorium.<br>
+    Żeby zobaczyć nowe mecze, poczekaj na cotygodniową aktualizację danych od Twojego asystenta lub poproś o odświeżenie.
+  </footer>
+</div>
+
+<script>
+let DATA = null;
+
+function pad(n){ return String(n).padStart(2,'0'); }
+function toISO(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function addDays(d, n){ const r = new Date(d); r.setDate(r.getDate()+n); return r; }
+
+function startOfWeek(d){
+  const r = new Date(d);
+  const day = (r.getDay() + 6) % 7; // Monday = 0
+  r.setDate(r.getDate() - day);
+  return r;
+}
+
+const DAY_NAMES = ['Niedziela','Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota'];
+
+function formatDayHeading(iso){
+  const d = new Date(iso + 'T00:00:00');
+  const dayName = DAY_NAMES[d.getDay()];
+  return dayName + ', ' + d.getDate() + '.' + pad(d.getMonth()+1) + '.' + d.getFullYear();
+}
+
+function renderLegend(){
+  const el = document.getElementById('legend');
+  el.innerHTML = DATA.legend.map(l =>
+    `<span><span class="dot" style="background:${l.color}"></span>${l.label}</span>`
+  ).join('');
+}
+
+function renderMatches(fromISO, toISO_){
+  const el = document.getElementById('results');
+  const genLabel = document.getElementById('genLabel');
+  genLabel.textContent = 'Dane wygenerowane: ' + DATA.generatedLabel;
+
+  const filtered = DATA.matches.filter(m => m.date >= fromISO && m.date <= toISO_)
+                                .sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
+
+  if (filtered.length === 0){
+    el.innerHTML = '<div class="empty">Brak meczów w tym zakresie w bazie danych.<br>Poproś asystenta o odświeżenie terminarza dla tego okresu.</div>';
+    return;
+  }
+
+  let html = '';
+  let lastDay = null;
+  for (const m of filtered){
+    if (m.date !== lastDay){
+      html += `<div class="day-heading">${formatDayHeading(m.date)}</div>`;
+      lastDay = m.date;
+    }
+    const channelClass = 'channel-' + m.broadcaster;
+    html += `<div class="card ${m.broadcaster}">
+      <div class="row-top">
+        <div>
+          <p class="teams">${m.home} – ${m.away}</p>
+          <p class="comp">${m.competition}</p>
+        </div>
+        <div class="time">${m.time}</div>
+      </div>
+      <div class="pills">
+        <span class="pill ${channelClass}">📺 ${m.channel}</span>
+        ${m.free ? '<span class="pill free">✅ Bezpłatnie</span>' : `<span class="pill">💳 ${m.package || ''}</span>`}
+      </div>
+      ${m.warning ? `<div class="warn">⚠️ ${m.warning}</div>` : ''}
+      ${(m.lineupHome || m.lineupAway) ? `<div class="lineup">
+          ${m.lineupHome ? `<b>${m.home} (przew.):</b> ${m.lineupHome}<br>` : ''}
+          ${m.lineupAway ? `<b>${m.away} (przew.):</b> ${m.lineupAway}` : ''}
+        </div>` : `<div class="lineup"><span class="none">Przewidywany skład jeszcze niepublikowany.</span></div>`}
+      ${m.note ? `<div class="warn" style="color:var(--muted);background:transparent;border-color:var(--line);">ℹ️ ${m.note}</div>` : ''}
+      ${m.calendarLink ? `<a class="cal-btn" href="${m.calendarLink}" target="_blank" rel="noopener">📅 Zobacz w Google Kalendarzu</a>` : ''}
+    </div>`;
+  }
+  el.innerHTML = html;
+}
+
+function setActiveButton(key){
+  document.querySelectorAll('.quick-btns button').forEach(b => b.classList.toggle('active', b.dataset.range === key));
+}
+
+function applyQuickRange(key){
+  const today = new Date();
+  let from, to;
+  if (key === 'today'){ from = today; to = today; }
+  else if (key === 'tomorrow'){ from = addDays(today,1); to = addDays(today,1); }
+  else if (key === 'week'){ from = startOfWeek(today); to = addDays(from,6); }
+  else if (key === 'nextweek'){ from = addDays(startOfWeek(today),7); to = addDays(from,6); }
+  else if (key === 'all'){ from = new Date('2000-01-01'); to = new Date('2100-01-01'); }
+  document.getElementById('fromDate').value = toISO(from);
+  document.getElementById('toDate').value = toISO(to);
+  setActiveButton(key);
+  renderMatches(toISO(from), toISO(to));
+}
+
+document.querySelectorAll('.quick-btns button').forEach(btn => {
+  btn.addEventListener('click', () => applyQuickRange(btn.dataset.range));
+});
+
+document.getElementById('applyRange').addEventListener('click', () => {
+  setActiveButton(null);
+  const from = document.getElementById('fromDate').value;
+  const to = document.getElementById('toDate').value;
+  if (from && to) renderMatches(from, to);
+});
+
+fetch('data.json')
+  .then(r => r.json())
+  .then(data => {
+    DATA = data;
+    renderLegend();
+    applyQuickRange('week');
+  })
+  .catch(err => {
+    document.getElementById('results').innerHTML =
+      '<div class="empty">Nie udało się wczytać data.json.<br>Upewnij się, że strona jest otwarta przez GitHub Pages (nie jako plik lokalny), i że data.json jest w tym samym folderze co index.html.</div>';
+  });
+</script>
+</body>
+</html>
