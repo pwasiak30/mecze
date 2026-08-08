@@ -2,6 +2,18 @@
 
 W paczce są 3 pliki: `index.html`, `data.json`, `README.md`. Żeby strona działała pod stałym linkiem, wgraj je na GitHub Pages — bez żadnych komend, tylko przez przeglądarkę.
 
+## Nowa, uproszczona koncepcja (sierpień 2026)
+
+Aplikacja pokazuje mecze **tylko na trwający i następny tydzień** (14 dni) — nic więcej. To celowe uproszczenie: mniej danych do research'u co tydzień, mniej do wysyłania, mniejszy plik `data.json`.
+
+Co się zmieniło względem poprzedniej wersji:
+
+- **Nawigacja** — zamiast „Dziś/Jutro/Ten tydzień/Następny tydzień/Wszystko/zakres dat” są teraz tylko 3 przyciski: **Oba tygodnie** (domyślny widok), **Ten tydzień**, **Następny tydzień**. Nie ma już własnego zakresu dat, bo i tak nie ma sensu wybierać zakresu szerszego niż dane, które trzymamy.
+- **Eksport do kalendarza** — każdy mecz ma przycisk **„Dodaj do Google Kalendarza”**, który sam, w przeglądarce, buduje link do Google Kalendarza (data, godzina, kanał, pakiet, przewidywany skład). Nie trzeba już niczego wcześniej tworzyć w Twoim kalendarzu ani wysyłać Ci osobnych linków — to duże uproszczenie procesu aktualizacji.
+- **Polsat Sport Premium = też Eleven Sports** — w ramach jednego pakietu Polsat Box Go „Sport” (~40 zł/mies.) dostajesz też kanały Eleven Sports 1–4 (Bundesliga, Serie A, Ligue 1, Liga Portugal) oraz Eurosport 1–2. Mecze na tych kanałach nie są pomijane — liczą się jako „polsat” w legendzie i filtrach.
+- **Przewidywane składy i wartość jedenastki** — pole `lineupHomeValue` / `lineupAwayValue` w `data.json` pokazuje sumę wartości rynkowej przewidywanej jedenastki, wyświetlaną obok składu razem ze źródłem (pole `valueSource`). Głównym źródłem jest **Transfermarkt**. Portal jest obecnie niedostępny (globalna awaria/prace serwisowe na wszystkich domenach) — do czasu jego powrotu, tam gdzie się da, wartości/składy będą uzupełniane pomocniczo z **SofaScore** (i tak oznaczane w aplikacji, np. „(SofaScore)”). Jeśli żadne z tych źródeł nie ma danych, pokazywany jest sam skład, bez kwoty.
+- **Styl wizualny** — jasny motyw w stylu serwisów typu superscore.live: białe karty na jasnoszarym tle, niebieski akcent (godzina meczu, aktywna zakładka, przycisk kalendarza), kolorowe „pigułki” nadawców zamiast ciemnego motywu z poprzedniej wersji.
+
 ## Krok 1 — załóż repozytorium
 
 1. Wejdź na https://github.com i zaloguj się (lub załóż konto, jeśli go nie masz).
@@ -24,11 +36,11 @@ W paczce są 3 pliki: `index.html`, `data.json`, `README.md`. Żeby strona dzia�
 4. Po chwili (1–2 minuty) GitHub pokaże Ci link, pod którym działa strona — coś w stylu:
    `https://twoja-nazwa-uzytkownika.github.io/mecze-tv/`
 
-Otwórz ten link — to Twoja aplikacja z wyszukiwarką meczów (przyciski "Dziś", "Jutro", "Ten tydzień", "Następny tydzień" oraz własny zakres dat).
+Otwórz ten link — to Twoja aplikacja z wyszukiwarką meczów (przyciski „Oba tygodnie”, „Ten tydzień”, „Następny tydzień”).
 
 ## Jak to się aktualizuje
 
-Twój asystent (ja) co tydzień w poniedziałek sprawdza na żywo nowe mecze w CANAL+, Polsat Sport Premium i TVP, dodaje je do Twojego Google Kalendarza i przygotowuje **nowy plik `data.json`**, który Ci wysyła.
+Co tydzień Twój asystent (ja) sprawdza na żywo mecze w CANAL+, Polsat Sport Premium (razem z Eleven Sports) i TVP na trwający i następny tydzień, dolicza przewidywane składy i — gdy Transfermarkt znów będzie działał — wartości jedenastek, i przygotowuje nowy plik `data.json`.
 
 Żeby zaktualizować stronę:
 
@@ -38,4 +50,44 @@ Twój asystent (ja) co tydzień w poniedziałek sprawdza na żywo nowe mecze w C
 4. Zaznacz całą zawartość i wklej nową treść, którą Ci wysłałem.
 5. Kliknij **Commit changes**.
 
-Strona (`index.html`) zwykle nie musi się zmieniać — aktualizujesz tylko `data.json`. Możesz też w każdej chwili napisać do mnie z konkretną datą lub tygodniem, a przygotuję Ci świeży plik `data.json` na żądanie.
+Strona (`index.html`) zwykle nie musi się zmieniać — aktualizujesz tylko `data.json`. Kalendarz Google nie wymaga już żadnej osobnej aktualizacji — przyciski „Dodaj do Google Kalendarza” działają zawsze na aktualnych danych z `data.json`.
+
+## Schemat pola meczu w `data.json`
+
+```json
+{
+  "date": "2026-08-13",
+  "time": "19:00",
+  "home": "Górnik Zabrze",
+  "away": "Ferencváros TC",
+  "competition": "Liga Europy UEFA — 3. runda eliminacji (rewanż)",
+  "broadcaster": "polsat",
+  "channel": "Polsat Sport Premium 1 / Polsat Box Go",
+  "package": "Polsat Box Go „Sport” (~40 zł/mies.)",
+  "free": false,
+  "lineupHome": null,
+  "lineupAway": null,
+  "lineupHomeValue": null,
+  "lineupAwayValue": null,
+  "valueSource": null,
+  "note": null,
+  "warning": null
+}
+```
+
+`lineupHomeValue` / `lineupAwayValue` to gotowy do wyświetlenia tekst, np. `"42,50 mln €"`. `valueSource` to `"Transfermarkt"`, `"SofaScore"` albo `null`, jeśli nie ma jeszcze danych.
+
+## Czy SofaScore może dać coś więcej niż tylko zapasowe dane o wartości?
+
+Tak — SofaScore to przede wszystkim serwis wyników live, a nie wycen, więc jego mocna strona jest inna niż Transfermarkt. Rzeczy, które SofaScore robi dobrze i których Transfermarkt w ogóle nie ma, a które mogłyby rozszerzyć tę aplikację w przyszłości:
+
+- **Wynik i minuta na żywo** w trakcie meczu (zamiast tylko godziny startu).
+- **Oceny zawodników 1–10** po meczu (jak kto zagrał).
+- **Statystyki live**: posiadanie piłki, strzały, xG, rzuty rożne.
+- **Potwierdzone/przewidywane składy i formacje** (np. 4-3-3, 4-2-3-1) — czasem szybciej niż Transfermarkt.
+- **Kontuzje i zawieszenia** kluczowych zawodników przed meczem.
+- **Historia h2h** i ostatnia forma obu drużyn.
+- **Tabela ligowa** aktualizowana na żywo.
+- **Kursy bukmacherskie** z kilku firm przy każdym meczu.
+
+Nie ma za to publicznego, oficjalnego API SofaScore — istnieje tylko nieoficjalne, używane przez deweloperów do własnych projektów (np. `sofascore-wrapper` na PyPI). Ponieważ ta aplikacja jest statyczną stroną bez własnego serwera, dane z SofaScore będą pobierane ręcznie przez asystenta przy cotygodniowej aktualizacji `data.json` — tak samo jak dziś dzieje się to z Transfermarkt — a nie automatycznie przez przeglądarkę użytkownika.
