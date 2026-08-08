@@ -36,7 +36,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-05",
@@ -54,7 +55,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-05",
@@ -72,7 +74,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-06",
@@ -90,7 +93,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-06",
@@ -108,7 +112,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-06",
@@ -126,7 +131,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-06",
@@ -144,7 +150,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-06",
@@ -162,7 +169,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-06",
@@ -180,7 +188,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-07",
@@ -198,7 +207,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-08",
@@ -216,7 +226,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-08",
@@ -234,7 +245,8 @@
       "warning": "Termin potwierdzony jako niezmieniony mimo europejskich występów Górnika w tym tygodniu — mimo to warto zerknąć na ekstraklasa.org tuż przed meczem, bo terminarz tej kolejki był kilkukrotnie aktualizowany.",
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-08",
@@ -252,7 +264,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-08",
@@ -270,7 +283,8 @@
       "warning": "🔄 KOREKTA: mecz pierwotnie planowany na piątek 7.08, przesunięty na sobotę 8.08 17:30 w związku ze zmianą terminu meczu Lecha (eliminacje Ligi Europy). Źródło: futbol.pl, kanalsportowy.pl.",
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-08",
@@ -288,7 +302,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-08",
@@ -306,7 +321,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-08",
@@ -324,7 +340,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-08",
@@ -342,7 +359,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-09",
@@ -360,7 +378,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-09",
@@ -378,7 +397,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-09",
@@ -396,7 +416,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-09",
@@ -414,7 +435,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-09",
@@ -432,7 +454,8 @@
       "warning": "Jeden z artykułów sugerował możliwe przełożenie tego meczu z powodu eliminacji Ligi Konferencji Rakowa. Oficjalna strona Zagłębia podaje 9.08 14:45 jako aktualny termin — warto zweryfikować tuż przed meczem.",
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-09",
@@ -450,7 +473,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-09",
@@ -468,7 +492,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-09",
@@ -486,7 +511,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-09",
@@ -504,7 +530,8 @@
       "warning": "UEFA przesunęła rewanż GKS-u w Lidze Konferencji z Hapoelem na środę 12.08 z powodów logistycznych — klub oficjalnie potwierdza ten mecz ligowy na 9.08 17:30, ale warto zweryfikować tuż przed meczem.",
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-09",
@@ -522,7 +549,8 @@
       "warning": "🔄 KOREKTA: mecz pierwotnie planowany na sobotę 8.08, przesunięty na niedzielę 9.08 17:30 ze względu na eliminacje Ligi Europy Lecha (mecz z KÍ Klaksvík w czwartek 6.08). Źródło: futbol.pl, kanalsportowy.pl.",
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-09",
@@ -540,7 +568,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-09",
@@ -558,7 +587,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-10",
@@ -576,7 +606,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-10",
@@ -594,7 +625,8 @@
       "warning": null,
       "lineupHomeValue": null,
       "lineupAwayValue": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-12",
@@ -612,7 +644,8 @@
       "lineupAwayValue": null,
       "note": "Mecz przełożony przez UEFA ze środy — pierwotnie kolidował z terminarzem Ekstraklasy.",
       "warning": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-13",
@@ -630,7 +663,8 @@
       "lineupAwayValue": null,
       "note": null,
       "warning": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-13",
@@ -648,7 +682,8 @@
       "lineupAwayValue": null,
       "note": "Mecz na Wyspach Owczych.",
       "warning": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-13",
@@ -666,7 +701,8 @@
       "lineupAwayValue": null,
       "note": "Mecz w Glasgow (Ibrox Stadium).",
       "warning": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-14",
@@ -684,7 +720,8 @@
       "lineupAwayValue": null,
       "note": null,
       "warning": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-15",
@@ -702,7 +739,8 @@
       "lineupAwayValue": null,
       "note": null,
       "warning": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-15",
@@ -720,7 +758,8 @@
       "lineupAwayValue": null,
       "note": null,
       "warning": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-15",
@@ -738,7 +777,8 @@
       "lineupAwayValue": null,
       "note": null,
       "warning": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-16",
@@ -756,7 +796,8 @@
       "lineupAwayValue": null,
       "note": "GKS Katowice tydzień wcześniej (12.08) rozgrywa rewanż w Lidze Konferencji — możliwa rotacja składu.",
       "warning": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-16",
@@ -774,7 +815,8 @@
       "lineupAwayValue": null,
       "note": null,
       "warning": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-16",
@@ -792,7 +834,8 @@
       "lineupAwayValue": null,
       "note": "Lech trzy dni wcześniej (13.08) gra rewanż w Lidze Europy na Wyspach Owczych — możliwe zmęczenie/rotacja.",
       "warning": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     },
     {
       "date": "2026-08-16",
@@ -810,7 +853,8 @@
       "lineupAwayValue": null,
       "note": "Górnik trzy dni wcześniej (13.08) gra rewanż w Lidze Europy z Ferencvárosem — możliwe zmęczenie/rotacja.",
       "warning": null,
-      "valueSource": null
+      "valueSource": null,
+      "live": true
     }
   ]
 }

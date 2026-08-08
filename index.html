@@ -109,7 +109,14 @@
   .row-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;}
   .teams{font-size:17px;font-weight:700;margin:0 0 4px;}
   .comp{font-size:12.5px;color:var(--muted);}
-  .time{font-size:19px;font-weight:800;white-space:nowrap;text-align:right;color:var(--accent);}
+  .time-block{text-align:right;}
+  .time{font-size:19px;font-weight:800;white-space:nowrap;color:var(--accent);}
+  .live-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;
+    padding:2px 8px;border-radius:999px;margin-top:4px;letter-spacing:.3px;white-space:nowrap;}
+  .live-badge.is-live{color:#b42318;background:#fef0ef;}
+  .live-badge.is-live .blip{width:6px;height:6px;border-radius:50%;background:#e11d2e;display:inline-block;animation:blip 1.6s infinite;}
+  .live-badge.is-replay{color:#7a5a00;background:#fff3de;}
+  @keyframes blip{0%,100%{opacity:1;}50%{opacity:.35;}}
 
   .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
   .pill{font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);display:inline-flex;align-items:center;gap:5px;font-weight:600;}
@@ -216,6 +223,8 @@ function buildCalendarLink(m){
 
   const text = encodeURIComponent(`⚽ ${m.home} – ${m.away} (${m.competition})`);
   const detailLines = [`📺 ${m.channel}`];
+  if (m.live === true) detailLines.push('🔴 Transmisja na żywo');
+  else if (m.live === false) detailLines.push('⏪ Transmisja z odtworzenia (nie na żywo)');
   if (m.free) detailLines.push('Dostęp: bezpłatnie');
   else if (m.package) detailLines.push('Pakiet: ' + m.package);
   if (m.lineupHome || m.lineupAway){
@@ -228,6 +237,12 @@ function buildCalendarLink(m){
   const details = encodeURIComponent(detailLines.join('\n'));
 
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${startStr}/${endStr}&details=${details}&ctz=Europe%2FWarsaw`;
+}
+
+function buildLiveBadge(m){
+  if (m.live === true) return `<span class="live-badge is-live"><span class="blip"></span>Na żywo</span>`;
+  if (m.live === false) return `<span class="live-badge is-replay">⏪ Z odtworzenia</span>`;
+  return ''; // nieznane — brak potwierdzonej informacji
 }
 
 function formatValue(v, source){
@@ -274,7 +289,10 @@ function renderMatches(fromISO, toISO_){
           <p class="teams">${m.home} – ${m.away}</p>
           <p class="comp">${m.competition}</p>
         </div>
-        <div class="time">${m.time}</div>
+        <div class="time-block">
+          <div class="time">${m.time}</div>
+          ${buildLiveBadge(m)}
+        </div>
       </div>
       <div class="pills">
         <span class="pill ${channelClass}">📺 ${m.channel}</span>

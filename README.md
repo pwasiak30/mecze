@@ -65,6 +65,7 @@ Strona (`index.html`) zwykle nie musi się zmieniać — aktualizujesz tylko `da
   "channel": "Polsat Sport Premium 1 / Polsat Box Go",
   "package": "Polsat Box Go „Sport” (~40 zł/mies.)",
   "free": false,
+  "live": true,
   "lineupHome": null,
   "lineupAway": null,
   "lineupHomeValue": null,
@@ -76,6 +77,13 @@ Strona (`index.html`) zwykle nie musi się zmieniać — aktualizujesz tylko `da
 ```
 
 `lineupHomeValue` / `lineupAwayValue` to gotowy do wyświetlenia tekst, np. `"42,50 mln €"`. `valueSource` to `"Transfermarkt"`, `"SofaScore"` albo `null`, jeśli nie ma jeszcze danych.
+
+`live` mówi, czy dana transmisja jest **na żywo**, czy **z odtworzenia** (opóźniona/nagrana wcześniej):
+- `true` → w karcie meczu pojawia się czerwona plakietka „🔴 Na żywo”.
+- `false` → pojawia się plakietka „⏪ Z odtworzenia”.
+- pominięcie pola albo `null` → brak plakietki (informacja niepotwierdzona przy tej aktualizacji).
+
+Domyślnie zakładam transmisję na żywo, chyba że research przy cotygodniowej aktualizacji wykaże inaczej (np. mecz pokazywany w Polsce z opóźnieniem względem czasu lokalnego rozgrywania, albo powtórka zamiast transmisji pierwotnej) — wtedy dopisuję `"live": false` i, jeśli to możliwe, wyjaśnienie w polu `note`.
 
 ## Czy SofaScore może dać coś więcej niż tylko zapasowe dane o wartości?
 
