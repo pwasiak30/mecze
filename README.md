@@ -13,7 +13,8 @@ Co się zmieniło względem poprzedniej wersji:
 - **Polsat Sport Premium = też Eleven Sports** — w ramach jednego pakietu Polsat Box Go „Sport” (~40 zł/mies.) dostajesz też kanały Eleven Sports 1–4 (Bundesliga, Serie A, Ligue 1, Liga Portugal) oraz Eurosport 1–2. Mecze na tych kanałach nie są pomijane — liczą się jako „polsat” w legendzie i filtrach.
 - **Przewidywane składy i wartość jedenastki** — pole `lineupHomeValue` / `lineupAwayValue` w `data.json` pokazuje sumę wartości rynkowej przewidywanej jedenastki, wyświetlaną obok składu razem ze źródłem (pole `valueSource`). Głównym źródłem jest **Transfermarkt**. Portal jest obecnie niedostępny (globalna awaria/prace serwisowe na wszystkich domenach) — do czasu jego powrotu, tam gdzie się da, wartości/składy będą uzupełniane pomocniczo z **SofaScore** (i tak oznaczane w aplikacji, np. „(SofaScore)”). Jeśli żadne z tych źródeł nie ma danych, pokazywany jest sam skład, bez kwoty.
 - **Styl wizualny** — jasny motyw w stylu serwisów typu superscore.live: białe karty na jasnoszarym tle, niebieski akcent (godzina meczu, aktywna zakładka, przycisk kalendarza), kolorowe „pigułki” nadawców zamiast ciemnego motywu z poprzedniej wersji.
-
+- **Transmisja na żywo / z odtworzenia** — przy godzinie każdego meczu jest teraz plakietka „🔴 Na żywo” albo „⏪ Z odtworzenia” (pole `live` w `data.json`).
+- **Poprawka: Eleven Sports faktycznie w bazie** — poprzednia wersja `data.json` wspominała o Eleven Sports tylko w legendzie, ale nie miała ani jednego meczu na tych kanałach, bo Bundesliga, Serie A i Ligue 1 startują dopiero pod koniec sierpnia (poza naszym oknem 2 tygodni). Doszukałem się jednak, że **2. Bundesliga (start 7.08) i Liga Portugal (start 8–9.08)** faktycznie ruszają w tym okresie i lecą na Eleven Sports 1–4 — dodałem 12 takich meczów z 1. kolejki obu lig. 2. kolejka obu lig (ok. 15–17.08) pojawi się przy najbliższej aktualizacji, gdy potwierdzę terminy z pewnego źródła.
 ## Krok 1 — załóż repozytorium
 
 1. Wejdź na https://github.com i zaloguj się (lub załóż konto, jeśli go nie masz).
@@ -51,6 +52,21 @@ Co tydzień Twój asystent (ja) sprawdza na żywo mecze w CANAL+, Polsat Sport P
 5. Kliknij **Commit changes**.
 
 Strona (`index.html`) zwykle nie musi się zmieniać — aktualizujesz tylko `data.json`. Kalendarz Google nie wymaga już żadnej osobnej aktualizacji — przyciski „Dodaj do Google Kalendarza” działają zawsze na aktualnych danych z `data.json`.
+
+## Checklist jakości (żeby błędy się nie powtarzały)
+
+9 sierpnia 2026 w bazie były dwa błędy: mecz Śląsk Wrocław – Cracovia miał wpisaną złą datę i godzinę (był w niedzielę 9.08 o 14:45, w bazie figurował jako poniedziałek 10.08 19:00), a Superpuchar Europy UEFA (PSG – Aston Villa, 12.08) w ogóle nie był ujęty. Żeby to się nie powtarzało, każda kolejna aktualizacja `data.json` ma trzymać się tej checklisty:
+
+1. **Pełna lista rozgrywek do sprawdzenia co tydzień** — nie tylko to, co akurat rzuci się w oczy:
+   - PKO BP Ekstraklasa, Betclic 1. Liga, Betclic 2. Liga, Puchar Polski (CANAL+ / TVP),
+   - Liga Mistrzów, Liga Europy, Liga Konferencji UEFA — łącznie z rundami eliminacyjnymi i **jednorazowymi wydarzeniami typu Superpuchar Europy UEFA**, które łatwo pominąć, bo nie mają swojej cotygodniowej „kolejki”,
+   - Premier League, LaLiga (CANAL+),
+   - Eredivisie, liga szkocka, Liga Konferencji/Europy (Polsat Sport Premium),
+   - Bundesliga, 2. Bundesliga, DFB-Pokal, Serie A, Ligue 1, Liga Portugal (Eleven Sports w ramach Polsat Sport Premium),
+   - mecze reprezentacji Polski, jeśli wypadają w oknie dwóch tygodni.
+2. **Pełna re-weryfikacja, nie tylko nowych wpisów** — przy każdej aktualizacji sprawdzam datę/godzinę/kanał każdego meczu, który już jest w bazie i wciąż mieści się w oknie dwóch tygodni, a nie tylko meczów nowo dodawanych. Terminy się przesuwają (kolizje z pucharami, zmiany nadawców), więc wpis sprzed tygodnia może się już zdezaktualizować.
+3. **Co najmniej dwa niezależne źródła** na każdą datę/godzinę meczu, który jest bliżej niż 3 dni od dnia aktualizacji (to najbardziej newralgiczny okres — tam był błąd ze Śląskiem).
+4. **Gdy źródła się rozjeżdżają albo czegoś nie da się potwierdzić** — wpisuję to w polu `warning`, zamiast zgadywać albo milczeć.
 
 ## Schemat pola meczu w `data.json`
 
